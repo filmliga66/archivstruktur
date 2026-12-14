@@ -9,8 +9,12 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 - `Dia` und `Negativ` auf Ebene 1 mit Hinweis „Unterstruktur noch nicht definiert“
   versehen (werden von Werkzeugen vorerst ignoriert).
-- Reservierter Ordner `Ordnerstruktur` ausdrücklich auf Ebene 1 direkt unter
-  `<Archivwurzel>` festgelegt (inkl. Anpassung in `examples/archive-tree.md`).
+- Reservierter Ordner `Ordnerstruktur` sowohl direkt unter `<Archivwurzel>`
+  (Ebene 1) als auch innerhalb eines Asset-Ordners (Ebene 2) als ignoriert
+  definiert.
+- Längenangabe von 50 Zeichen in Abschnitt 8 als Empfehlung präzisiert
+  (technisches Validierungslimit in `patterns.md` / `ligarchivar`: 200 Zeichen
+  für Eventname bzw. Eigenschaft).
 - Datumsregel präzisiert: Monat `00` ist nur zulässig, wenn auch Tag `00` ist.
 - XMP-Begleitdateien mit doppelter Endung (z. B. `001.JPG.xmp`) sowie
   ignoriertes `Thumbs.db` in Event-Ordnern dokumentiert.

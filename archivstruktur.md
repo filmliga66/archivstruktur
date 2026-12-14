@@ -44,9 +44,10 @@ Asset-Ordner auf oberster Ebene. Erlaubt sind genau folgende Namen:
 Für `Dia` und `Negativ` ist die Unterstruktur noch nicht definiert; Werkzeuge
 wie ligarchivar ignorieren diese Ordner auf Ebene 1 vorerst.
 
-Der Name `Ordnerstruktur` ist direkt unter `<Archivwurzel>` (Ebene 1) für
-lokale Dokumentation reserviert und wird von Werkzeugen ignoriert. Innerhalb
-eines Asset-Ordners ist `Ordnerstruktur` nicht zulässig.
+Der Name `Ordnerstruktur` ist für lokale Dokumentation reserviert und wird von
+Werkzeugen ignoriert — sowohl direkt unter `<Archivwurzel>` (Ebene 1) als auch
+innerhalb eines Asset-Ordners (Ebene 2, z. B. `Digitalfoto/Ordnerstruktur/` oder
+`Video/Ordnerstruktur/`).
 
 ## 3. Ebene 2 — Jahr
 
@@ -145,7 +146,9 @@ aber durch den Regex erlaubt):
 
 ## 8. Zusätzliche Regeln
 
-- **Maximale Länge** von Ordner- und Dateinamen: 50 Zeichen.
+- **Maximale Länge** von Ordner- und Dateinamen: empfohlen ≤ 50 Zeichen
+  (technisches Validierungslimit in Werkzeugen für `Eventname` und
+  `Eigenschaft`: jeweils 200 Zeichen).
 - **Tag `00`** bedeutet: Ereignis verteilt über den ganzen Monat (oder mehrere
   Folgemonate). Die Dateien im Verzeichnis tragen ebenfalls Tag `00`, damit
   keine Dateinamen-Kollisionen entstehen.

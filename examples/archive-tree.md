@@ -41,8 +41,9 @@ archiv/
 
 ## Erläuterungen
 
-- `Ordnerstruktur/` direkt unter der Archivwurzel (Ebene 1) ist für lokale Dokumentation reserviert und
-  wird von Werkzeugen ignoriert.
+- `Ordnerstruktur/` direkt unter der Archivwurzel (Ebene 1) oder innerhalb eines
+  Asset-Ordners (z. B. `Digitalfoto/Ordnerstruktur/` oder `Video/Ordnerstruktur/`)
+  ist für lokale Dokumentation reserviert und wird von Werkzeugen ignoriert.
 - `M_2019-05-00_Probenwoche`: Tag `00` bedeutet, die Veranstaltung verteilt sich
   über den gesamten Mai. Dateien tragen ebenfalls Tag `00`.
 - `F_2019-07-20_003.jpg` und `F_2019-07-20_003_bearbeitet.tif` demonstrieren

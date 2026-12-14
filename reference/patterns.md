@@ -49,7 +49,7 @@ Beispiele:
 Diese werden nicht durch die Regex allein geprüft, sondern durch die
 Werkzeug-Logik:
 
-- **Asset-Ordner** auf Ebene 1: Name muss in [assets.json](assets.json) stehen. Für `Dia` und `Negativ` ist die Unterstruktur noch nicht definiert; sie werden von Werkzeugen vorerst ignoriert. `Ordnerstruktur` ist nur direkt unter `<Archivwurzel>` (Ebene 1) als reservierter, ignorierter Ordner zulässig.
+- **Asset-Ordner** auf Ebene 1: Name muss in [assets.json](assets.json) stehen. Für `Dia` und `Negativ` ist die Unterstruktur noch nicht definiert; sie werden von Werkzeugen vorerst ignoriert. `Ordnerstruktur` ist sowohl direkt unter `<Archivwurzel>` (Ebene 1) als auch innerhalb eines Asset-Ordners (Ebene 2) als reservierter, ignorierter Ordner zulässig.
 - **Jahr-Ordner** auf Ebene 2: Vierstellig, `1700` ≤ Jahr ≤ `3000`.
 - **Vereins-Ordner** auf Ebene 3: Name muss exakt in [clubs.json](clubs.json) stehen.
 - **Event-Ordner**: Vereinsbuchstabe und Jahr müssen zum Pfad passen (Eltern-
