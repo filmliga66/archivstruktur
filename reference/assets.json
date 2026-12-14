@@ -5,11 +5,11 @@
   },
   {
     "folder": "Dia",
-    "description": "Dias (analog bzw. digitalisiert)"
+    "description": "Dias (analog bzw. digitalisiert; Unterstruktur noch nicht definiert)"
   },
   {
     "folder": "Negativ",
-    "description": "Negative (analog bzw. digitalisiert)"
+    "description": "Negative (analog bzw. digitalisiert; Unterstruktur noch nicht definiert)"
   },
   {
     "folder": "Ton",

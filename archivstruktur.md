@@ -33,16 +33,21 @@ Das Archiv ist fünfstufig aufgebaut. Jede Ebene hat exakte Namensregeln.
 
 Asset-Ordner auf oberster Ebene. Erlaubt sind genau folgende Namen:
 
-| Name          | Inhalt                                  |
-| ------------- | --------------------------------------- |
-| `Digitalfoto` | Digitalfotos                            |
-| `Dia`         | Dias (analog bzw. digitalisiert)        |
-| `Negativ`     | Negative (analog bzw. digitalisiert)    |
-| `Ton`         | Tonaufnahmen                            |
-| `Video`       | Videoaufnahmen                          |
+| Name          | Inhalt                                                   |
+| ------------- | -------------------------------------------------------- |
+| `Digitalfoto` | Digitalfotos                                             |
+| `Dia`         | Dias (analog bzw. digitalisiert; Unterstruktur noch nicht definiert) |
+| `Negativ`     | Negative (analog bzw. digitalisiert; Unterstruktur noch nicht definiert) |
+| `Ton`         | Tonaufnahmen                                             |
+| `Video`       | Videoaufnahmen                                           |
+
+Für `Dia` und `Negativ` ist die Unterstruktur noch nicht definiert; Werkzeuge
+wie ligarchivar ignorieren diese Ordner auf Ebene 1 vorerst.
 
 Der Name `Ordnerstruktur` ist für lokale Dokumentation reserviert und wird von
-Werkzeugen ignoriert.
+Werkzeugen ignoriert — sowohl direkt unter `<Archivwurzel>` (Ebene 1) als auch
+innerhalb eines Asset-Ordners (Ebene 2, z. B. `Digitalfoto/Ordnerstruktur/` oder
+`Video/Ordnerstruktur/`).
 
 ## 3. Ebene 2 — Jahr
 
@@ -86,8 +91,8 @@ Format: `{Buchstabe}_{JJJJ}-{MM}-{TT}_{Eventname}`
 | ------------- | ---------------------------------------------------- |
 | `Buchstabe`   | Vereinsbuchstabe, `[A-Z]`. Muss zum Elternordner passen. |
 | `JJJJ`        | Jahr, `[12][0-9]{3}`. Muss zum Elternordner passen.  |
-| `MM`          | Monat `00`–`12`. `00` = ganzes Jahr.                 |
-| `TT`          | Tag `00`–`31`. `00` = ganzer Monat.                  |
+| `MM`          | Monat `00`–`12`. `00` = ganzes Jahr (nur zulässig, wenn `TT` ebenfalls `00` ist). |
+| `TT`          | Tag `00`–`31`. `00` = ganzer Monat (bzw. ganzes Jahr bei `MM = 00`).              |
 | `Eventname`   | `[a-zA-Z0-9\-_]`, 1–200 Zeichen.                     |
 
 Beispiel: `F_2019-07-20_Sommerfest`
@@ -106,7 +111,8 @@ Format: `{Buchstabe}_{JJJJ}-{MM}-{TT}_{NNN}[_{Eigenschaft}].{ext}`
 
 Mehrere Dateien mit identischem Basisnamen (gleicher Nummer) sind erlaubt,
 sofern sich die Dateiendung unterscheidet. Beispiel: `F_2019-07-20_001.jpg`
-und `F_2019-07-20_001.xmp`.
+und `F_2019-07-20_001.xmp`. XMP-Begleitdateien dürfen auch an den vollständigen
+Dateinamen der Mediendatei angehängt werden (z. B. `F_2019-07-20_001.jpg.xmp`).
 
 Beispiele:
 
@@ -140,7 +146,9 @@ aber durch den Regex erlaubt):
 
 ## 8. Zusätzliche Regeln
 
-- **Maximale Länge** von Ordner- und Dateinamen: 50 Zeichen.
+- **Maximale Länge** von Ordner- und Dateinamen: empfohlen ≤ 50 Zeichen
+  (technisches Validierungslimit in Werkzeugen für `Eventname` und
+  `Eigenschaft`: jeweils 200 Zeichen).
 - **Tag `00`** bedeutet: Ereignis verteilt über den ganzen Monat (oder mehrere
   Folgemonate). Die Dateien im Verzeichnis tragen ebenfalls Tag `00`, damit
   keine Dateinamen-Kollisionen entstehen.
@@ -148,6 +156,7 @@ aber durch den Regex erlaubt):
   ihres Ordners.
 - **Ereignis über 24 Uhr hinaus**: Datum des vorigen Tages verwenden. Ausnahme:
   mehrtägige Veranstaltungen.
+- **Systemdateien**: `Thumbs.db` in Event-Ordnern wird von Werkzeugen ignoriert.
 
 ## 9. Bewertung in Adobe Bridge
 

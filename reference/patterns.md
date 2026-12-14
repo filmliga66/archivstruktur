@@ -49,10 +49,10 @@ Beispiele:
 Diese werden nicht durch die Regex allein geprüft, sondern durch die
 Werkzeug-Logik:
 
-- **Asset-Ordner** auf Ebene 1: Name muss in [assets.json](assets.json) stehen.
-- **Jahr-Ordner** auf Ebene 2: 1700 ≤ Jahr ≤ 3000.
+- **Asset-Ordner** auf Ebene 1: Name muss in [assets.json](assets.json) stehen. Für `Dia` und `Negativ` ist die Unterstruktur noch nicht definiert; sie werden von Werkzeugen vorerst ignoriert. `Ordnerstruktur` ist sowohl direkt unter `<Archivwurzel>` (Ebene 1) als auch innerhalb eines Asset-Ordners (Ebene 2) als reservierter, ignorierter Ordner zulässig.
+- **Jahr-Ordner** auf Ebene 2: Vierstellig, `1700` ≤ Jahr ≤ `3000`.
 - **Vereins-Ordner** auf Ebene 3: Name muss exakt in [clubs.json](clubs.json) stehen.
 - **Event-Ordner**: Vereinsbuchstabe und Jahr müssen zum Pfad passen (Eltern-
-  Vereinsordner und Eltern-Jahr-Ordner).
+  Vereinsordner und Eltern-Jahr-Ordner). `MM = 00` ist nur zulässig, wenn `TT` ebenfalls `00` ist; gültige Kalendertage pro Monat werden geprüft.
 - **Dateien**: Vereinsbuchstabe und Datum müssen mit dem Event-Ordner
-  übereinstimmen.
+  übereinstimmen. XMP-Begleitdateien dürfen zusätzlich eine doppelte Endung tragen (z. B. `F_2019-07-20_001.JPG.xmp`); `Thumbs.db` wird ignoriert.
