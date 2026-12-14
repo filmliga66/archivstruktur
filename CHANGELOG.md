@@ -3,6 +3,18 @@
 Alle bemerkenswerten Änderungen dieser Spezifikation werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unreleased]
+
+### Geändert
+
+- `Dia` und `Negativ` auf Ebene 1 mit Hinweis „Unterstruktur noch nicht definiert“
+  versehen (werden von Werkzeugen vorerst ignoriert).
+- Reservierter Ordner `Ordnerstruktur` ausdrücklich auf Ebene 1 direkt unter
+  `<Archivwurzel>` festgelegt (inkl. Anpassung in `examples/archive-tree.md`).
+- Datumsregel präzisiert: Monat `00` ist nur zulässig, wenn auch Tag `00` ist.
+- XMP-Begleitdateien mit doppelter Endung (z. B. `001.JPG.xmp`) sowie
+  ignoriertes `Thumbs.db` in Event-Ordnern dokumentiert.
+
 ## [3.1] — 2026-04-19
 
 ### Hinzugefügt

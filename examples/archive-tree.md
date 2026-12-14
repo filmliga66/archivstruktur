@@ -5,9 +5,9 @@ alle fünf Hierarchie-Ebenen sowie typische Sonderfälle.
 
 ```text
 archiv/
+├── Ordnerstruktur/                           (reservierter, ignorierter Ordner auf Ebene 1)
+│   └── archivstruktur.md
 ├── Digitalfoto/
-│   ├── Ordnerstruktur/                       (reservierter, ignorierter Ordner)
-│   │   └── archivstruktur.md
 │   ├── 2019/
 │   │   ├── F-Film-Liga/
 │   │   │   └── F_2019-07-20_Sommerfest/
@@ -41,7 +41,7 @@ archiv/
 
 ## Erläuterungen
 
-- `Ordnerstruktur/` auf Asset-Ebene ist für lokale Dokumentation reserviert und
+- `Ordnerstruktur/` direkt unter der Archivwurzel (Ebene 1) ist für lokale Dokumentation reserviert und
   wird von Werkzeugen ignoriert.
 - `M_2019-05-00_Probenwoche`: Tag `00` bedeutet, die Veranstaltung verteilt sich
   über den gesamten Mai. Dateien tragen ebenfalls Tag `00`.
