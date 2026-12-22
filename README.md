@@ -27,9 +27,12 @@ diese Spezifikation und validieren bestehende Archive gegen sie.
 └── <Asset>/             Digitalfoto | Ton | Video
     └── <Jahr>/          JJJJ (1700–3000)
         └── <Verein>/    z. B. F-Film-Liga
-            └── <Event>/ F_JJJJ-MM-TT_Eventname
-                └── F_JJJJ-MM-TT_NNN[_Eigenschaft].ext
+            └── <Event>/ F_JJJJ[-MM[-TT]]_Eventname
+                └── F_JJJJ[-MM[-TT]]_NNN[_Eigenschaft].ext
 ```
+
+Ein verkürztes Datum im Dateinamen setzt einen verkürzten Event-Ordnernamen
+voraus. Bei der Datumsprüfung steht jedes fehlende Segment für `00`.
 
 Vollständige Regeln in [archivstruktur.md](archivstruktur.md).
 

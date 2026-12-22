@@ -85,34 +85,50 @@ durch `_` ersetzt. Erlaubt sind ausschließlich die folgenden Ordner (siehe auch
 
 ## 5. Ebene 4 — Event
 
-Format: `{Buchstabe}_{JJJJ}-{MM}-{TT}_{Eventname}`
+Der Ordnername hat das Format `{Buchstabe}_{JJJJ}[-{MM}[-{TT}]]_{Eventname}`.
 
 | Segment       | Regel                                                |
 | ------------- | ---------------------------------------------------- |
 | `Buchstabe`   | Vereinsbuchstabe, `[A-Z]`. Muss zum Elternordner passen. |
 | `JJJJ`        | Jahr, `[12][0-9]{3}`. Muss zum Elternordner passen.  |
-| `MM`          | Monat `00`–`12`. `00` = ganzes Jahr (nur zulässig, wenn `TT` ebenfalls `00` ist). |
-| `TT`          | Tag `00`–`31`. `00` = ganzer Monat (bzw. ganzes Jahr bei `MM = 00`).              |
+| `MM`          | Optionaler Monat `00`–`12`. `00` steht für das ganze Jahr und setzt Tag `00` voraus. |
+| `TT`          | Optionaler Tag `00`–`31`. Bei Monat `01`–`12` steht `00` für den ganzen Monat. Andere Tage müssen im angegebenen Monat existieren. |
 | `Eventname`   | `[a-zA-Z0-9\-_]`, 1–200 Zeichen.                     |
 
-Beispiel: `F_2019-07-20_Sommerfest`
+Der Tag oder Monat und Tag dürfen zusammen mit ihren jeweiligen Bindestrichen
+entfallen. Für die Datumsprüfung wird jedes fehlende Segment als `00` gelesen.
+
+| Event-Ordner | Datum für die Prüfung |
+| --- | --- |
+| `F_2019-07-20_Sommerfest` | `2019-07-20` |
+| `F_2019-07_Sommerfest` | `2019-07-00` |
+| `F_2019_Sommerfest` oder `F_2019-00_Sommerfest` | `2019-00-00` |
 
 ## 6. Ebene 5 — Datei
 
-Format: `{Buchstabe}_{JJJJ}-{MM}-{TT}_{NNN}[_{Eigenschaft}].{ext}`
+Der Dateiname hat das Format
+`{Buchstabe}_{JJJJ}[-{MM}[-{TT}]]_{NNN}[_{Eigenschaft}].{ext}`.
 
 | Segment        | Regel                                                      |
 | -------------- | ---------------------------------------------------------- |
 | `Buchstabe`    | Vereinsbuchstabe, identisch mit Event-Ordner.              |
-| `JJJJ-MM-TT`   | Datum identisch mit Event-Ordner.                          |
+| `JJJJ[-MM[-TT]]` | Datum nach Ergänzung fehlender Segmente identisch mit dem Datum des Event-Ordners. |
 | `NNN`          | Laufende Nummer, genau drei Ziffern.                       |
 | `Eigenschaft`  | Optional. Siehe [Abschnitt 7](#7-eigenschaften).           |
 | `ext`          | Dateiendung entsprechend Format (z. B. `jpg`, `wav`, `mp4`). |
 
-Mehrere Dateien mit identischem Basisnamen (gleicher Nummer) sind erlaubt,
-sofern sich die Dateiendung unterscheidet. Beispiel: `F_2019-07-20_001.jpg`
-und `F_2019-07-20_001.xmp`. XMP-Begleitdateien dürfen auch an den vollständigen
-Dateinamen der Mediendatei angehängt werden (z. B. `F_2019-07-20_001.jpg.xmp`).
+Ein Event-Ordner mit fehlendem Datumssegment erlaubt Dateien mit verkürztem
+oder vollständigem Datum. Enthält der Ordnername alle drei Datumssegmente,
+müssen auch die Dateinamen alle drei enthalten, einschließlich jeder `00`.
+Im Ordner `F_2019-07_Sommerfest` sind sowohl `F_2019-07_001.jpg` als auch
+`F_2019-07-00_001.jpg` einzeln gültig. Im Ordner `F_2019-07-00_Sommerfest`
+ist von diesen beiden Namen nur `F_2019-07-00_001.jpg` zulässig.
+
+Ergeben zwei Dateien nach Ergänzen fehlender Datumssegmente denselben
+Basisnamen, müssen sich ihre Endungen unterscheiden. So kollidieren
+`F_2019-07_001.jpg` und `F_2019-07-00_001.jpg` im selben Event-Ordner.
+XMP-Begleitdateien dürfen auch an den vollständigen Dateinamen der Mediendatei
+angehängt werden (z. B. `F_2019-07-20_001.jpg.xmp`).
 
 Beispiele:
 
@@ -149,9 +165,9 @@ aber durch den Regex erlaubt):
 - **Maximale Länge** von Ordner- und Dateinamen: empfohlen ≤ 50 Zeichen
   (technisches Validierungslimit in Werkzeugen für `Eventname` und
   `Eigenschaft`: jeweils 200 Zeichen).
-- **Tag `00`** bedeutet: Ereignis verteilt über den ganzen Monat (oder mehrere
-  Folgemonate). Die Dateien im Verzeichnis tragen ebenfalls Tag `00`, damit
-  keine Dateinamen-Kollisionen entstehen.
+- **Tag `00`** steht bei einem angegebenen Monat für ein Ereignis über den
+  ganzen Monat oder mehrere Folgemonate. Für Dateien gilt die Datumsregel
+  aus [Abschnitt 6](#6-ebene-5-datei).
 - **Textdateien** mit Erklärungen und Zusatzinformationen tragen den Namen
   ihres Ordners.
 - **Ereignis über 24 Uhr hinaus**: Datum des vorigen Tages verwenden. Ausnahme:
