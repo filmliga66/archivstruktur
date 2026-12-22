@@ -2,9 +2,7 @@
 
 Die Muster beschreiben die Namensformate der Archivstruktur. Die zusätzlichen
 Prüfregeln unten gelten beim Abgleich mit dem Archivpfad und den Dateien im
-Event-Ordner. Die Referenzimplementierung
-[ligarchivar](https://github.com/filmliga66/ligarchivar) verlangt derzeit alle
-drei Datumssegmente in Event-Ordnern und nummerierten Dateien.
+Event-Ordner.
 
 ## Bausteine
 
