@@ -10,14 +10,16 @@ archiv/
 ├── Digitalfoto/
 │   ├── 2019/
 │   │   ├── F-Film-Liga/
-│   │   │   └── F_2019-07-20_Sommerfest/
-│   │   │       ├── F_2019-07-20_001.jpg
-│   │   │       ├── F_2019-07-20_002.jpg
-│   │   │       ├── F_2019-07-20_003.jpg
-│   │   │       └── F_2019-07-20_003_bearbeitet.tif
+│   │   │   ├── F_2019-07-20_Sommerfest/
+│   │   │   │   ├── F_2019-07-20_001.jpg
+│   │   │   │   ├── F_2019-07-20_002.jpg
+│   │   │   │   ├── F_2019-07-20_003.jpg
+│   │   │   │   └── F_2019-07-20_003_bearbeitet.tif
+│   │   │   └── F_2019_Jahresrueckblick/
+│   │   │       └── F_2019_001.jpg
 │   │   └── M-Musikverein/
-│   │       └── M_2019-05-00_Probenwoche/     (Tag 00 = ganzer Monat)
-│   │           ├── M_2019-05-00_001.jpg
+│   │       └── M_2019-05_Probenwoche/
+│   │           ├── M_2019-05_001.jpg
 │   │           └── M_2019-05-00_002.jpg
 │   └── 2026/
 │       └── N-Narrenzunft/
@@ -44,8 +46,10 @@ archiv/
 - `Ordnerstruktur/` direkt unter der Archivwurzel (Ebene 1) oder innerhalb eines
   Asset-Ordners (z. B. `Digitalfoto/Ordnerstruktur/` oder `Video/Ordnerstruktur/`)
   ist für lokale Dokumentation reserviert und wird von Werkzeugen ignoriert.
-- `M_2019-05-00_Probenwoche`: Tag `00` bedeutet, die Veranstaltung verteilt sich
-  über den gesamten Mai. Dateien tragen ebenfalls Tag `00`.
+- Bei `M_2019-05_Probenwoche` steht der fehlende Tag für `00`. Beide Dateien
+  beziehen sich auf den gesamten Mai 2019.
+- Bei `F_2019_Jahresrueckblick` stehen der fehlende Monat und Tag jeweils für
+  `00`. Die Datei bezieht sich auf das gesamte Jahr 2019.
 - `F_2019-07-20_003.jpg` und `F_2019-07-20_003_bearbeitet.tif` demonstrieren
   Original und nachbearbeitete Fassung.
 - `M_2012-05-03_001_-6dB.wav` zeigt dieselbe Tonaufnahme in gedämpfter

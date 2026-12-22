@@ -16,6 +16,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
   (technisches Validierungslimit in `patterns.md` / `ligarchivar`: 200 Zeichen
   für Eventname bzw. Eigenschaft).
 - Datumsregel präzisiert: Monat `00` ist nur zulässig, wenn auch Tag `00` ist.
+- Event-Ordner dürfen Tag oder Monat und Tag im Datum auslassen. Nur in solchen
+  Ordnern dürfen auch nummerierte Dateien ihr Datum verkürzen. Fehlende Segmente
+  zählen beim Datumsvergleich und bei der Prüfung auf Dateikollisionen als `00`.
 - XMP-Begleitdateien mit doppelter Endung (z. B. `001.JPG.xmp`) sowie
   ignoriertes `Thumbs.db` in Event-Ordnern dokumentiert.
 
